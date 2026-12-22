@@ -21,3 +21,4 @@
 
 As versões 1 a 15 não têm cópia neste arquivo. A partir da 16, cada versão é salva.
 | 17 | Desenhos no lugar das fotos da capela e do parque (licenças não confirmadas); publicação no GitHub |
+| 18 | Fotos da capela e do parque de volta, a pedido, sem verificação de licença |
