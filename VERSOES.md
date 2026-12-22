@@ -24,3 +24,4 @@ As versões 1 a 15 não têm cópia neste arquivo. A partir da 16, cada versão 
 | 18 | Fotos da capela e do parque de volta, a pedido, sem verificação de licença |
 | 19 | Botões para abrir cada rota a pé no Google Maps, Apple Maps e Bing Maps |
 | 20 | Rotas nos mapas saem da localização atual; Bing Maps retirado; Rota 1 no Google Maps em duas partes |
+| 21 | Um só botão Google Maps por rota; rotas testadas por Marcos no iPhone |

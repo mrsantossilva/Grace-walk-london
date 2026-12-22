@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xEMOmsd9h0+BQK2Wo9BZe5IQZrPGoThsLjDZROhVzJs='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QmABZYK9qQi1AtaEhB/XyKk9ZOHRkmvXkcQpoHbB05o='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>body{margin:0}*{box-sizing:border-box}</style>
 <title>Grace Walks London</title>
@@ -78,7 +78,7 @@ main{margin-top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);border
 <div class="prog"><span class="hint"></span><b class="count"></b></div>
 <ol>
 <li><strong>Wesley's Chapel</strong><span>Capela e museu do metodismo, ligados ao fundador John Wesley. <b class="g">Entrada gratuita</b>. A casa de Wesley é paga. Abre de terça a sábado; fecha de 24/12/2026 às 13h até 5/1/2027.</span><a class="site" href="https://wesleyschapel.org.uk/visiting-us/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></li>
-<li><strong>Bunhill Fields</strong><span>Do outro lado da rua, onde está sepultado John Bunyan, autor de O Peregrino.</span><a class="site" href="https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></li>
+<li data-nomap><strong>Bunhill Fields</strong><span>Do outro lado da rua, onde está sepultado John Bunyan, autor de O Peregrino.</span><a class="site" href="https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></li>
 <li><strong>St Paul's Cathedral</strong><span>Os cultos regulares, como o Evensong, são gratuitos. Alguns eventos exigem ingresso, e a visita turística é paga.</span><a class="site" href="https://www.stpauls.co.uk/attending-st-pauls-service" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></li>
 <li><strong>Millennium Bridge</strong><span>Ponte para pedestres sobre o Tâmisa, entre St Paul's e a Tate Modern.</span></li>
 <li><strong>Metropolitan Tabernacle</strong><span>Igreja do pregador batista Charles Spurgeon (1834–1892), que foi pastor em Londres por 38 anos.</span><a class="site" href="https://metropolitantabernacle.org/history/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></li>
@@ -115,14 +115,13 @@ T.pt=[...els].map(e=>e.innerHTML);
 const SITE={pt:'Site oficial ↗',en:'Official website ↗',es:'Sitio oficial ↗'};
 const MAPS={pt:'Abrir a rota a pé, saindo de onde você está:',en:'Open the walking route from where you are:',es:'Abrir la ruta a pie desde donde estás:'};
 document.querySelectorAll('ol').forEach(o=>{
-const p=[...o.querySelectorAll('li strong')].map(e=>e.textContent+', London'),q=encodeURIComponent;
+const q=encodeURIComponent;
 const d=document.createElement('div');d.className='maps';d.appendChild(document.createElement('b'));
-const g=x=>'https://www.google.com/maps/dir/?api=1&destination='+q(x[x.length-1])+(x.length>1?'&waypoints='+x.slice(0,-1).map(q).join('%7C'):'')+'&travelmode=walking';
-const links=p.length>4?[['Google Maps 1/2',g(p.slice(0,4))],['Google Maps 2/2',g(p.slice(4))]]:[['Google Maps',g(p)]];
-links.push(['Apple Maps','https://maps.apple.com/directions?destination='+q(p[p.length-1])+p.slice(0,-1).map(x=>'&waypoint='+q(x)).join('')+'&mode=walking']);
-links.forEach(([n,u])=>{
-const l=document.createElement('a');l.textContent=n;l.href=u;l.target='_blank';l.rel='noopener noreferrer';d.appendChild(l)});
-o.after(d)});
+/* ate 3 paradas intermediarias no celular; data-nomap marca a parada vizinha que fica fora do link */
+const m=[...o.querySelectorAll('li:not([data-nomap]) strong')].map(e=>e.textContent+', London');
+const l=document.createElement('a');l.textContent='Google Maps';l.target='_blank';l.rel='noopener noreferrer';
+l.href='https://www.google.com/maps/dir/?api=1&destination='+q(m[m.length-1])+'&waypoints='+m.slice(0,-1).map(q).join('%7C')+'&travelmode=walking';
+d.appendChild(l);o.after(d)});
 const HINT={pt:'Toque em uma parada já visitada',en:'Tap a stop you have visited',es:'Toque una parada ya visitada'};
 function count(){document.querySelectorAll('ol').forEach(o=>o.previousElementSibling.querySelector('.count').textContent=o.querySelectorAll('.done').length+'/'+o.children.length)}
 document.querySelectorAll('li').forEach(li=>{li.tabIndex=0;li.setAttribute('role','group');
