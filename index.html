@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1ZRqj5z7gf6gqrY0lKAIHGtb5jXurW1fpuR4Yxeii8='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xEMOmsd9h0+BQK2Wo9BZe5IQZrPGoThsLjDZROhVzJs='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>body{margin:0}*{box-sizing:border-box}</style>
 <title>Grace Walks London</title>
@@ -113,13 +113,14 @@ const T={"en": ["Walking tours of London to see more while spending less, from a
 const els=document.querySelectorAll('main p, main h2, li span');
 T.pt=[...els].map(e=>e.innerHTML);
 const SITE={pt:'Site oficial ↗',en:'Official website ↗',es:'Sitio oficial ↗'};
-const MAPS={pt:'Abrir a rota a pé no mapa:',en:'Open the walking route in a map:',es:'Abrir la ruta a pie en el mapa:'};
+const MAPS={pt:'Abrir a rota a pé, saindo de onde você está:',en:'Open the walking route from where you are:',es:'Abrir la ruta a pie desde donde estás:'};
 document.querySelectorAll('ol').forEach(o=>{
-const p=[...o.querySelectorAll('li strong')].map(e=>e.textContent+', London'),q=encodeURIComponent,a=p[0],z=p[p.length-1],w=p.slice(1,-1);
+const p=[...o.querySelectorAll('li strong')].map(e=>e.textContent+', London'),q=encodeURIComponent;
 const d=document.createElement('div');d.className='maps';d.appendChild(document.createElement('b'));
-[['Google Maps','https://www.google.com/maps/dir/?api=1&origin='+q(a)+'&destination='+q(z)+'&waypoints='+w.map(q).join('%7C')+'&travelmode=walking'],
-['Apple Maps','https://maps.apple.com/directions?source='+q(a)+'&destination='+q(z)+w.map(x=>'&waypoint='+q(x)).join('')+'&mode=walking'],
-['Bing Maps','https://www.bing.com/maps?rtp='+p.map(x=>'adr.'+q(x)).join('~')+'&mode=W']].forEach(([n,u])=>{
+const g=x=>'https://www.google.com/maps/dir/?api=1&destination='+q(x[x.length-1])+(x.length>1?'&waypoints='+x.slice(0,-1).map(q).join('%7C'):'')+'&travelmode=walking';
+const links=p.length>4?[['Google Maps 1/2',g(p.slice(0,4))],['Google Maps 2/2',g(p.slice(4))]]:[['Google Maps',g(p)]];
+links.push(['Apple Maps','https://maps.apple.com/directions?destination='+q(p[p.length-1])+p.slice(0,-1).map(x=>'&waypoint='+q(x)).join('')+'&mode=walking']);
+links.forEach(([n,u])=>{
 const l=document.createElement('a');l.textContent=n;l.href=u;l.target='_blank';l.rel='noopener noreferrer';d.appendChild(l)});
 o.after(d)});
 const HINT={pt:'Toque em uma parada já visitada',en:'Tap a stop you have visited',es:'Toque una parada ya visitada'};
